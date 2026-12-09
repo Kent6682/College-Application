@@ -221,9 +221,59 @@ MAP_MAJORS = '''
 </figure>
 '''
 
+FUNNEL_PORTFOLIO = '''
+<figure class="fig">
+<svg viewBox="0 0 820 300" role="img" width="820" height="300"
+     aria-label="學習歷程件數漏斗：課程學習成果每學期最多上傳十件，每學年最多勾選六件送進中央資料庫，三年最多十八件，但申請每個校系時最多只能交三件。多元表現每學年最多十件，三年最多三十件，每個校系最多交十件。所以課程學習成果是從十八件挑三件，多元表現是從三十件挑十件。">
+  <defs>
+    <marker id="ar-pf" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <text x="200" y="18" text-anchor="middle" class="t3">課程學習成果</text>
+  <text x="620" y="18" text-anchor="middle" class="t3">多元表現</text>
+
+  <!-- left: course outcomes -->
+  <rect x="20"  y="32"  width="360" height="44" rx="3" class="bx"/>
+  <text x="36"  y="59"  class="t1">每學期上傳</text>
+  <text x="364" y="59"  text-anchor="end" class="t2">最多 10 件・單科最多 2 件</text>
+
+  <rect x="60"  y="104" width="280" height="44" rx="3" class="bx"/>
+  <text x="76"  y="131" class="t1">每學年勾選</text>
+  <text x="324" y="131" text-anchor="end" class="t2">最多 6 件・三年 18 件</text>
+
+  <rect x="120" y="176" width="160" height="50" rx="3" class="bx hot"/>
+  <text x="200" y="198" text-anchor="middle" class="t1 hot">每個校系看</text>
+  <text x="200" y="216" text-anchor="middle" class="t2 hot">最多 3 件</text>
+
+  <line x1="200" y1="78"  x2="200" y2="100" class="ln" marker-end="url(#ar-pf)"/>
+  <line x1="200" y1="150" x2="200" y2="172" class="ln" marker-end="url(#ar-pf)"/>
+
+  <!-- right: multi performance -->
+  <rect x="460" y="104" width="320" height="44" rx="3" class="bx"/>
+  <text x="476" y="131" class="t1">每學年勾選</text>
+  <text x="764" y="131" text-anchor="end" class="t2">最多 10 件・三年 30 件</text>
+
+  <rect x="540" y="176" width="160" height="50" rx="3" class="bx"/>
+  <text x="620" y="198" text-anchor="middle" class="t1">每個校系看</text>
+  <text x="620" y="216" text-anchor="middle" class="t2">最多 10 件</text>
+
+  <line x1="620" y1="150" x2="620" y2="172" class="ln" marker-end="url(#ar-pf)"/>
+
+  <text x="200" y="256" text-anchor="middle" class="t1 hot">18 選 3：拚品質</text>
+  <text x="620" y="256" text-anchor="middle" class="t1">30 選 10：拚相關性</text>
+  <text x="20" y="288" class="t3">勾選送出後不能重新提交。高一勾的那 6 件，三年後可能就是你交給台大的那 3 件之一。</text>
+</svg>
+<figcaption>學習歷程的件數漏斗。課程學習成果三年最多累積 18 件，但每個校系只看 3 件，所以重點是做出 3 件能代表你的，而不是做很多件。多元表現是 30 選 10，重點是和電資的相關性。</figcaption>
+</figure>
+'''
+
 DIAGRAMS = {
     "flow-apply": FLOW_APPLY,
     "funnel-sieve": FUNNEL_SIEVE,
     "timeline-3y": TIMELINE_3Y,
     "map-majors": MAP_MAJORS,
+    "funnel-portfolio": FUNNEL_PORTFOLIO,
 }
