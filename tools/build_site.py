@@ -322,7 +322,7 @@ img{max-width:100%}
 /* 頂部導覽 */
 .topbar{position:sticky;top:0;z-index:20;background:var(--surface);
   border-bottom:1px solid var(--line)}
-.bar{max-width:980px;margin:0 auto;padding:12px 24px;display:flex;
+.bar{max-width:1200px;margin:0 auto;padding:12px clamp(16px,3vw,32px);display:flex;
   align-items:baseline;gap:22px;flex-wrap:wrap}
 .brand{font-family:var(--serif);font-weight:700;font-size:16px;
   color:var(--ink);text-decoration:none;white-space:nowrap}
@@ -333,20 +333,19 @@ img{max-width:100%}
 .topbar nav a.on{color:var(--ink);font-weight:700;
   border-bottom:2px solid var(--seal);padding-bottom:2px}
 
-.wrap{max-width:980px;margin:0 auto;padding:36px 24px 88px}
+.wrap{max-width:1200px;margin:0 auto;padding:36px clamp(16px,3vw,32px) 88px}
 .pagesub{font-family:var(--mono);font-size:12px;letter-spacing:.1em;
   color:var(--muted);margin:0 0 4px}
 
 /* 標題 */
 h1{font-family:var(--serif);font-weight:900;font-size:clamp(28px,5vw,42px);
-  line-height:1.2;margin:0 0 18px;text-wrap:balance}
+  line-height:1.2;margin:0 0 18px}
 h2{font-family:var(--serif);font-weight:700;font-size:24px;line-height:1.4;
-  margin:48px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line);
-  text-wrap:balance}
+  margin:48px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 h3{font-family:var(--sans);font-weight:700;font-size:17px;margin:32px 0 8px}
 h4{font-family:var(--sans);font-weight:700;font-size:15px;margin:24px 0 6px;color:var(--ink-2)}
-p{margin:0 0 15px;max-width:68ch}
-ul,ol{max-width:68ch;padding-left:1.4em}
+p{margin:0 0 15px}
+ul,ol{padding-left:1.4em}
 li{margin:5px 0}
 hr{border:none;border-top:3px double var(--line-strong);margin:44px 0}
 strong{font-weight:700}
@@ -357,7 +356,7 @@ pre{background:var(--surface-2);border:1px solid var(--line);padding:16px;
 pre code{background:none;padding:0}
 blockquote{margin:0 0 22px;padding:14px 20px;border-left:3px solid var(--seal);
   background:var(--seal-soft)}
-blockquote p{margin:0 0 8px;max-width:64ch}
+blockquote p{margin:0 0 8px}
 blockquote p:last-child{margin:0}
 
 /* 表格 */
@@ -380,7 +379,7 @@ li.todo.done::before{background:var(--ok);border-color:var(--ok)}
 .hero{padding:8px 0 4px}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;
   color:var(--seal);margin:0 0 10px}
-.standfirst{font-size:17px;color:var(--ink-2);max-width:60ch}
+.standfirst{font-size:17px;color:var(--ink-2)}
 .counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
   gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0 8px}
 .counter{background:var(--surface);padding:18px 20px;display:flex;flex-direction:column;gap:2px}
@@ -454,7 +453,7 @@ li.todo.done::before{background:var(--ok);border-color:var(--ok)}
 .fig svg line.hot{stroke:var(--seal);fill:none}
 .fig svg circle.hot{fill:var(--seal);stroke:none}
 .fig figcaption{font-size:13px;color:var(--muted);line-height:1.7;
-  max-width:68ch;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+  margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
 .fig figcaption strong{color:var(--ink-2)}
 
 /* 上下篇 */
@@ -469,7 +468,7 @@ li.todo.done::before{background:var(--ok);border-color:var(--ok)}
 .pn.next{text-align:right}
 
 .foot{border-top:3px double var(--line-strong);background:var(--surface)}
-.foot p{max-width:980px;margin:0 auto;padding:18px 24px 0;font-size:13px;color:var(--muted)}
+.foot p{max-width:1200px;margin:0 auto;padding:18px clamp(16px,3vw,32px) 0;font-size:13px;color:var(--muted)}
 .foot .built{font-family:var(--mono);font-size:11.5px;padding-bottom:28px}
 
 @media (max-width:640px){
