@@ -8,7 +8,7 @@
 FLOW_APPLY = '''
 <figure class="fig">
 <svg viewBox="0 0 920 250" role="img" width="920" height="250"
-     aria-label="申請入學八個步驟的流程：學測成績公布後報名最多六個校系，第一階段只用學測成績篩選且通過率達八成四，接著準備備審資料進入第二階段甄試，這一關才是真正的淘汰點，最後公告正備取、登記就讀志願序、統一分發。">
+     aria-label="申請入學八個步驟的流程：學測成績公布後報名最多六個校系，第一階段只用學測成績篩選，頂大電資幾乎要滿級分，接著準備備審資料進入第二階段甄試，一般組約二點五到三人取一人，兩關都會刷人，最後公告正備取、登記就讀志願序、統一分發。">
   <defs>
     <marker id="ar-flow" viewBox="0 0 10 10" refX="9" refY="5"
             markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -19,15 +19,15 @@ FLOW_APPLY = '''
   <!-- row 1 -->
   <rect x="8"   y="34" width="150" height="52" rx="3" class="bx"/>
   <text x="83"  y="56" text-anchor="middle" class="t1">學測成績公布</text>
-  <text x="83"  y="74" text-anchor="middle" class="t2">2/25</text>
+  <text x="83"  y="74" text-anchor="middle" class="t2">2 月下旬</text>
 
   <rect x="198" y="34" width="150" height="52" rx="3" class="bx"/>
   <text x="273" y="56" text-anchor="middle" class="t1">報名</text>
   <text x="273" y="74" text-anchor="middle" class="t2">最多 6 個校系</text>
 
-  <rect x="388" y="34" width="150" height="52" rx="3" class="bx"/>
-  <text x="463" y="56" text-anchor="middle" class="t1">第一階段篩選</text>
-  <text x="463" y="74" text-anchor="middle" class="t2">只看學測成績</text>
+  <rect x="388" y="34" width="150" height="52" rx="3" class="bx hot"/>
+  <text x="463" y="56" text-anchor="middle" class="t1 hot">第一階段篩選</text>
+  <text x="463" y="74" text-anchor="middle" class="t2 hot">只看學測成績</text>
 
   <rect x="578" y="34" width="150" height="52" rx="3" class="bx"/>
   <text x="653" y="56" text-anchor="middle" class="t1">備審與學習歷程</text>
@@ -36,7 +36,7 @@ FLOW_APPLY = '''
   <line x1="160" y1="60" x2="194" y2="60" class="ln" marker-end="url(#ar-flow)"/>
   <line x1="350" y1="60" x2="384" y2="60" class="ln" marker-end="url(#ar-flow)"/>
   <line x1="540" y1="60" x2="574" y2="60" class="ln" marker-end="url(#ar-flow)"/>
-  <text x="463" y="24" text-anchor="middle" class="t3">84.2% 通過</text>
+  <text x="463" y="24" text-anchor="middle" class="t3 hot">頂大電資近滿級分</text>
 
   <!-- wrap down -->
   <path d="M 730 60 L 760 60 L 760 125 L 100 125 L 100 152" class="ln" fill="none"
@@ -62,9 +62,9 @@ FLOW_APPLY = '''
   <line x1="186" y1="186" x2="236" y2="186" class="ln" marker-end="url(#ar-flow)"/>
   <line x1="392" y1="186" x2="442" y2="186" class="ln" marker-end="url(#ar-flow)"/>
   <line x1="608" y1="186" x2="658" y2="186" class="ln" marker-end="url(#ar-flow)"/>
-  <text x="96" y="238" text-anchor="middle" class="t3 hot">真正的淘汰點</text>
+  <text x="96" y="238" text-anchor="middle" class="t3 hot">約 2.5–3 取 1</text>
 </svg>
-<figcaption>申請入學八個步驟。第一階段有 84.2% 的人通過，所以淘汰實際發生在第二階段甄試——頂大電資的二階多含數學筆試。日期為 115 學年度實際日期，你的 118 學年度加 2 年。</figcaption>
+<figcaption>申請入學八個步驟。紅色是兩道會刷人的關卡：第一階段只看學測，頂大電資幾乎要滿級分；第二階段一般組約 2.5–3 人取 1 人。日期為 115 學年度，你是 118 學年度，年份加 3。</figcaption>
 </figure>
 '''
 
