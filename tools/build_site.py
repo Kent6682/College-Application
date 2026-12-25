@@ -15,7 +15,7 @@
 
 新增一份 .md 之後重跑本腳本即可，不需要改這支程式。
 """
-import os, re, sys, html, datetime, pathlib
+import os, re, sys, html, hashlib, datetime, pathlib
 import markdown
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -178,6 +178,11 @@ def nav(depth, active):
     return "\n      ".join(out)
 
 
+def css_version():
+    """樣式內容一變，網址就跟著變，瀏覽器才不會拿舊的快取來用。"""
+    return hashlib.sha256(CSS.encode("utf-8")).hexdigest()[:8]
+
+
 def page(depth, active, title, content, subtitle="", crumb="", prevnext=""):
     up = "../" * depth
     sub = f'<p class="pagesub">{subtitle}</p>' if subtitle else ""
@@ -190,7 +195,7 @@ def page(depth, active, title, content, subtitle="", crumb="", prevnext=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="{up}assets/site.css">
+<link rel="stylesheet" href="{up}assets/site.css?v={css_version()}">
 </head>
 <body>
 <header class="topbar">
@@ -499,7 +504,7 @@ tr.now td{background:var(--accent-soft);font-weight:700}
 
 /* 表格說明提示 */
 .tip{cursor:help}
-.tip .tt{text-decoration:underline dotted var(--line-strong);text-underline-offset:5px}
+.tip .tt{text-decoration:underline dotted var(--accent);text-underline-offset:5px}
 .tip:hover{background:var(--accent-soft)}
 #tipbox{position:fixed;z-index:50;max-width:min(380px,calc(100vw - 16px));padding:12px 16px;
   background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:4px;
