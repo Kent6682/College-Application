@@ -54,13 +54,83 @@ def read_meta(text):
     return out
 
 
+def read_tips(block):
+    """<!-- tips --> 區塊：每行「列名 @ 欄名 = 說明」，說明裡的 ｜ 代表換行。列名「欄位」代表表頭。"""
+    tips = {}
+    for ln in block.splitlines():
+        if not ln.strip():
+            continue
+        m = re.match(r"(.+?) @ (.+?) = (.+)$", ln.strip())
+        if not m:
+            raise ValueError(f"tips 格式錯誤：{ln}")
+        tips[(m.group(1), m.group(2))] = m.group(3)
+    return tips
+
+
+def add_tips(table, tips):
+    """把說明掛到表格的對應格子，並在表格後附一份可展開的全文（不靠滑鼠也讀得到）。"""
+    plain = lambda s: html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
+    heads = [plain(h) for h in re.findall(r"<th[^>]*>(.*?)</th>", table, re.S)]
+    used, order = set(), []
+
+    def cell(tag, inner, key, focus):
+        used.add(key)
+        t = html.escape(tips[key], quote=True)
+        f = ' tabindex="0"' if focus else ""
+        return f'<{tag} class="tip"{f} data-tip="{t}"><span class="tt">{inner}</span></{tag}>'
+
+    def row(m):
+        tr = m.group(1)
+        if "<th" in tr:
+            it = iter(heads)
+            def th(c):
+                k = ("欄位", next(it))
+                return cell("th", c.group(1), k, True) if k in tips else c.group(0)
+            return "<tr>" + re.sub(r"<th[^>]*>(.*?)</th>", th, tr, flags=re.S) + "</tr>"
+        tds = re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)
+        name = next((plain(t) for t in tds if any(k[0] == plain(t) for k in tips)), None)
+        if name is None:
+            return m.group(0)
+        order.append(name)
+        out = []
+        for h, t in zip(heads, tds):
+            k = (name, h)
+            out.append(cell("td", t, k, plain(t) == name) if k in tips else f"<td>{t}</td>")
+        return "<tr>" + "".join(out) + "</tr>"
+
+    table = re.sub(r"<tr>(.*?)</tr>", row, table, flags=re.S)
+    if set(tips) - used:
+        raise ValueError(f"tips 對不到表格的格子：{sorted(set(tips) - used)[:3]}")
+    fmt = lambda s: "<br>".join(html.escape(x) for x in s.split("｜"))
+    secs = ""
+    for n in ["欄位"] + order:
+        dl = "".join(f"<dt>{html.escape(h)}</dt><dd>{fmt(tips[(n, h)])}</dd>" for h in heads if (n, h) in tips)
+        secs += f"<section><h4>{html.escape('各欄位的意思' if n == '欄位' else n)}</h4><dl>{dl}</dl></section>"
+    return table, f'<details class="tipall"><summary>展開全部說明</summary>{secs}</details>'
+
+
 def render_md(text):
     # 連續的 "> " 行在 Markdown 裡會併成同一段，補兩個空白讓它保留換行
     text = re.sub(r"^(> .*?)(?<! )$", r"\1  ", text, flags=re.M)
+    # <!-- tips ... --> 緊接在表格前：先抽出來，留下標記
+    tipsets = []
+    def _tips(m):
+        tipsets.append(read_tips(m.group(1)))
+        return f"<!--tipset:{len(tipsets) - 1}-->"
+    text = re.sub(r"<!--\s*tips\s*\n(.*?)-->", _tips, text, flags=re.S)
     MD.reset()
     body = MD.convert(text)
     # 內部連結 .md → .html
     body = re.sub(r'(href="[^"]*?)\.md(["#])', r"\1.html\2", body)
+    # 掛上滑鼠提示
+    def _tipped(m):
+        table, full = add_tips(m.group(2), tipsets[int(m.group(1))])
+        return table + full
+    body = re.sub(r"<!--tipset:(\d+)-->\s*(<table>.*?</table>)", _tipped, body, flags=re.S)
+    if "<!--tipset:" in body:
+        raise ValueError("tips 區塊後面要緊接表格")
+    if tipsets:
+        body += TIP_JS
     # 表格加水平捲動容器
     def _wrap(m):
         tbl = m.group(0)
@@ -290,6 +360,55 @@ def main():
     print(f"建置完成：首頁 + 備戰地圖 + {len(SECTIONS)} 個分類 + {total} 份文件")
 
 
+TIP_JS = r"""
+<div id="tipbox" role="tooltip" hidden></div>
+<script>
+(function(){
+  var box=document.getElementById("tipbox"), cur=null, timer=0;
+  function show(el){
+    clearTimeout(timer);
+    if(cur===el) return;
+    hide(); cur=el;
+    box.textContent="";
+    el.getAttribute("data-tip").split("｜").forEach(function(s){
+      var p=document.createElement("p"); p.textContent=s; box.appendChild(p);
+    });
+    el.setAttribute("aria-describedby","tipbox");
+    box.hidden=false; place(el);
+  }
+  function place(el){
+    var r=el.querySelector(".tt").getBoundingClientRect(), g=8;
+    var w=box.offsetWidth, h=box.offsetHeight, W=document.documentElement.clientWidth, H=window.innerHeight;
+    var y=r.bottom+g; if(y+h>H-g) y=r.top-h-g;
+    box.style.left=Math.max(g,Math.min(r.left,W-w-g))+"px";
+    box.style.top=Math.max(g,Math.min(y,H-h-g))+"px";
+  }
+  function hide(){
+    clearTimeout(timer);
+    if(cur) cur.removeAttribute("aria-describedby");
+    cur=null; box.hidden=true;
+  }
+  function later(){ clearTimeout(timer); timer=setTimeout(hide,180); }
+  document.querySelectorAll(".tip").forEach(function(el){
+    el.addEventListener("pointerenter",function(e){ if(e.pointerType==="mouse") show(el); });
+    el.addEventListener("pointerleave",function(e){ if(e.pointerType==="mouse") later(); });
+    el.addEventListener("focus",function(){ if(el.matches(":focus-visible")) show(el); });
+    el.addEventListener("blur",later);
+  });
+  box.addEventListener("pointerenter",function(){ clearTimeout(timer); });
+  box.addEventListener("pointerleave",later);
+  document.addEventListener("click",function(e){
+    var el=e.target.closest(".tip");
+    if(el){ if(!e.target.closest("a")) show(el); }
+    else if(!box.contains(e.target)) hide();
+  });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") hide(); });
+  window.addEventListener("scroll",hide,{passive:true,capture:true});
+  window.addEventListener("resize",hide);
+})();
+</script>
+"""
+
 CSS = r"""
 :root{
   --paper:#f4f6f8; --surface:#fff; --surface-2:#eef1f5;
@@ -377,6 +496,23 @@ thead th{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;
   border-bottom:1px solid var(--line-strong);white-space:nowrap}
 tbody tr:last-child td{border-bottom:none}
 tr.now td{background:var(--accent-soft);font-weight:700}
+
+/* 表格說明提示 */
+.tip{cursor:help}
+.tip .tt{text-decoration:underline dotted var(--line-strong);text-underline-offset:5px}
+.tip:hover{background:var(--accent-soft)}
+#tipbox{position:fixed;z-index:50;max-width:min(380px,calc(100vw - 16px));padding:12px 16px;
+  background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:4px;
+  box-shadow:0 6px 24px rgba(0,0,0,.28);font-size:14px;line-height:1.65}
+#tipbox p{margin:0 0 6px}
+#tipbox p:last-child{margin:0}
+.tipall{margin:0 0 22px}
+.tipall summary{cursor:pointer;color:var(--accent);font-size:14.5px;padding:6px 0}
+.tipall section{border-top:1px solid var(--line);padding:4px 0 12px}
+.tipall h4{margin:12px 0 6px}
+.tipall dl{display:grid;grid-template-columns:minmax(90px,170px) 1fr;gap:6px 16px;margin:0;font-size:14px}
+.tipall dt{color:var(--muted)}
+.tipall dd{margin:0}
 
 /* 待辦清單 */
 li.todo{list-style:none;position:relative;padding-left:26px;color:var(--ink-2)}
